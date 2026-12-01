@@ -46,6 +46,98 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#6e788b;font: .68re
 .form-note{color:#8995a9;font-size:.72rem;grid-column:1/-1;margin:0}
 @media(max-width:680px){.contact-form{grid-template-columns:1fr}.contact-form .full{grid-column:auto}}
 
+
+/* PREMIUM EDITORIAL REDESIGN */
+:root{--bg:#f4f0e8;--panel:#fffdf8;--panel2:#ebe5da;--text:#191815;--muted:#6e6a61;--line:rgba(25,24,21,.14);--cyan:#f06b35;--blue:#d8a58a;--pink:#e7b6a1;--max:1200px}
+html{scroll-padding-top:88px}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
+body:before{z-index:-1;background:radial-gradient(ellipse at 82% 10%,rgba(240,107,53,.12),transparent 33%),radial-gradient(ellipse at 8% 68%,rgba(216,165,138,.17),transparent 30%),linear-gradient(rgba(25,24,21,.025) 1px,transparent 1px);background-size:auto,auto,44px 44px}
+header{background:rgba(244,240,232,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+.brand{letter-spacing:-.07em}.brand-mark{background:var(--text);border:0;color:#fff;border-radius:50%;transform:none}.brand-mark span{transform:none}.navlinks a{color:#615d55}.navlinks a:hover{color:var(--cyan)}.nav-cta{border:1px solid var(--text);color:var(--text)!important;border-radius:99px;padding:10px 19px}
+.menu{color:var(--text);border-color:var(--line)}
+.hero{min-height:calc(100vh - 76px);gap:45px;padding-top:80px;padding-bottom:80px}
+.eyebrow{background:#fffaf2;color:#b84a1e;border:1px solid rgba(240,107,53,.25);border-radius:99px;letter-spacing:.12em}
+.pulse{background:var(--cyan);box-shadow:0 0 0 5px rgba(240,107,53,.15)}
+h1{font-size:clamp(4rem,9vw,8rem);letter-spacing:-.105em;line-height:.88}
+h1 .outline{-webkit-text-stroke:1.5px var(--cyan);color:transparent}
+.hero-role span{color:var(--cyan)}
+.intro{color:var(--muted);font-size:1.02rem;line-height:1.85}
+.btn{border-radius:99px;padding:14px 21px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
+.btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-primary:hover{background:var(--cyan);border-color:var(--cyan);color:#fff;transform:translateY(-5px);box-shadow:0 14px 30px rgba(240,107,53,.24)}
+.btn-ghost{border-color:rgba(25,24,21,.24);color:var(--text)}
+.btn-ghost:hover{background:#fff;border-color:var(--cyan);color:#b84a1e;transform:translateY(-4px)}
+.quick-meta{gap:36px}.meta strong{font-size:1.55rem}.meta small{color:#827c71}
+.visual{height:590px}
+.visual-grid{width:440px;height:440px;border:1px solid rgba(240,107,53,.3);border-radius:50%;transform:none;animation:orbit 28s linear infinite}
+.visual-grid:before,.visual-grid:after{border-radius:50%;border-color:rgba(240,107,53,.2)}
+.visual-grid:after{border-color:rgba(25,24,21,.12)}
+.photo-frame{width:min(365px,76vw);height:465px;padding:9px;background:linear-gradient(145deg,#f06b35,#e6b49a 55%,#191815);clip-path:inset(0 round 180px 180px 22px 22px);box-shadow:0 28px 75px rgba(62,43,30,.16);animation:portraitFloat 7s ease-in-out infinite}
+.photo-frame:before{clip-path:inherit;background:#e6d9c9}
+.photo-frame img{clip-path:inset(0 round 172px 172px 16px 16px);filter:saturate(.82) contrast(1.04)}
+.photo-frame:hover img{filter:saturate(1.08);transform:scale(1.035)}
+.corner{border-color:var(--cyan)}.corner.tl{top:35px;left:25px;border-radius:22px 0 0}.corner.br{bottom:26px;right:18px;border-radius:0 0 22px}
+.float-label{background:rgba(255,253,248,.92);color:#625c52;border:1px solid rgba(25,24,21,.12);border-radius:13px;box-shadow:0 15px 40px rgba(43,32,22,.1);backdrop-filter:blur(15px)}
+.float-label b{color:#c95126}
+.visual-caption{color:#81796e}
+.section{padding:112px 0}
+.section-kicker{color:#c95126;letter-spacing:.14em}
+.section-title{font-size:clamp(2.8rem,5.4vw,4.7rem);letter-spacing:-.09em}
+.section-desc{color:var(--muted);line-height:1.85}
+.about-statement{background:#201f1b;color:#fff;border:0;border-radius:4px 80px 4px 4px}
+.about-statement:after{color:rgba(240,107,53,.12)}
+.about-statement p{color:#c6c0b5}
+.about-copy{background:var(--panel);border:1px solid var(--line);border-radius:4px 4px 4px 48px}
+.about-copy p{color:var(--muted);line-height:1.9}
+.fact{background:#f3eee5;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0}
+.fact small{color:#82796d}.fact strong{color:var(--text)}
+.skills{background:linear-gradient(180deg,transparent,rgba(216,165,138,.16),transparent)}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 4px 18px;box-shadow:0 8px 24px rgba(52,39,25,.035);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.skill:hover{transform:translateY(-10px) rotate(-.4deg);border-color:rgba(240,107,53,.55);box-shadow:0 24px 50px rgba(52,39,25,.1)}
+.skill-number{color:#c95126}.skill p{color:var(--muted);line-height:1.8}
+.skill:after{border-color:rgba(240,107,53,.17);box-shadow:0 0 0 14px rgba(240,107,53,.035),0 0 0 28px rgba(240,107,53,.025)}
+.tag{color:#655e54;border-color:rgba(25,24,21,.12);background:#f7f2e9;border-radius:99px;padding:7px 11px}
+.project-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(52,39,25,.07)}
+.project-art{background:radial-gradient(circle at 50% 45%,rgba(240,107,53,.22),transparent 42%),linear-gradient(135deg,#e8ded0,#f8f3ea)}
+.shoe-graphic{filter:drop-shadow(0 20px 22px rgba(66,40,20,.2))}
+.art-stamp{color:#b84a1e}.art-index{color:rgba(25,24,21,.08)}
+.project-info p{color:var(--muted);line-height:1.85}.project-note{color:#81796e}
+.journey{border-top:2px solid var(--cyan);background:linear-gradient(180deg,rgba(240,107,53,.09),transparent);border-radius:0 0 15px 15px}
+.journey small{color:#c95126}.journey p{color:var(--muted);line-height:1.8}
+.contact-box{background:#201f1b;border:0;border-radius:28px 4px 28px 4px;color:#fff;box-shadow:0 25px 70px rgba(35,27,19,.12)}
+.contact-box:after{border-color:rgba(240,107,53,.25);box-shadow:0 0 0 35px rgba(240,107,53,.04),0 0 0 70px rgba(240,107,53,.025)}
+.contact-box .section-kicker{color:#f28b5d}.contact-box p{color:#c8c1b6}
+.contact-box h2 span{color:#f28b5d!important}
+.email-link{color:#f28b5d;border-color:rgba(242,139,93,.5)}
+.contact-form label{color:#ded6ca}
+.contact-form input,.contact-form textarea{background:#2b2924;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#f28b5d;box-shadow:0 0 0 3px rgba(240,107,53,.15)}
+.contact-form .btn-primary{background:#f06b35;border-color:#f06b35;color:#fff}
+.form-note{color:#b8b0a4}
+footer{border-color:var(--line);color:#81796e}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.skill:nth-child(2),.journey:nth-child(2){transition-delay:.08s}.skill:nth-child(3),.journey:nth-child(3){transition-delay:.16s}.skill:nth-child(4){transition-delay:.24s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes portraitFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,107,53,0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shoeFloat{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-15px)}}
+.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:40;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:#20c76a;color:#fff;font-size:1.65rem;box-shadow:0 10px 30px rgba(15,120,60,.3);border:3px solid rgba(255,255,255,.9);animation:waPulse 2.4s infinite;transition:transform .25s}
+.whatsapp-float:hover{transform:translateY(-6px) scale(1.08)}
+.whatsapp-float svg{width:28px;height:28px;fill:currentColor}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(32,199,106,.35),0 10px 30px rgba(15,120,60,.25)}50%{box-shadow:0 0 0 12px rgba(32,199,106,0),0 10px 30px rgba(15,120,60,.25)}}
+@media(max-width:900px){.visual{height:520px}}
+@media(max-width:680px){
+ .navlinks{background:#f4f0e8;border-color:var(--line)}.navlinks a{color:#39352f}
+ .hero{padding-top:58px}.visual{height:430px}.visual-grid{width:310px;height:310px}
+ .photo-frame{height:365px;width:min(285px,75vw)}
+ .section{padding:78px 0}.about-statement{border-radius:4px 50px 4px 4px}.about-copy{border-radius:4px 4px 4px 30px}
+ .project-card{border-radius:18px}.contact-box{border-radius:22px 4px 22px 4px}
+ .whatsapp-float{width:56px;height:56px;right:16px;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}}
+
 </style>
 </head>
 <body>
@@ -61,7 +153,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#6e788b;font: .68re
 <h1>USMAN<br><span class="outline">AHMAD.</span></h1>
 <p class="hero-role">Web Developer <span>×</span> Data Enthusiast</p>
 <p class="intro">I build modern digital experiences, explore data, and turn ideas into practical projects. Always learning, always building — from Karachi, Pakistan.</p>
-<div class="actions"><a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a><a class="btn btn-ghost" href="mailto:usmanahmedpersonall@gmail.com">Get in touch</a><a class="btn btn-ghost" href="Usman_Ahmad_CV.pdf" download>Download CV ↓</a></div>
+<div class="actions"><a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a><a class="btn btn-ghost" href="mailto:usmanahmedpersonall@gmail.com">Get in touch</a><a class="btn btn-ghost" href="https://wa.me/923292307540?text=Assalam-o-Alaikum%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn btn-ghost" href="Usman_Ahmad_CV.pdf" download>Download CV ↓</a></div>
 <div class="quick-meta"><div class="meta"><strong>01<span style="color:var(--cyan)">+</span></strong><small>Featured project</small></div><div class="meta"><strong>03</strong><small>Core skill areas</small></div><div class="meta"><strong>24/7</strong><small>Curiosity mode</small></div></div>
 </div>
 <div class="visual" aria-label="Portrait of Usman Ahmad">
@@ -95,7 +187,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#6e788b;font: .68re
 <div class="section-top reveal"><div><div class="section-kicker">04 — The journey</div><h2 class="section-title">Learning in motion.</h2></div><p class="section-desc">My path is built on consistent practice, independent learning, and real-world experimentation.</p></div>
 <div class="journey-grid"><article class="journey reveal"><small>PHASE / 01</small><h3>Build the foundations</h3><p>Strengthening core web technologies and learning how websites work from structure to interaction.</p></article><article class="journey reveal"><small>PHASE / 02</small><h3>Apply through projects</h3><p>Turning concepts into practical work, including the THRIFT KICKS ecommerce project.</p></article><article class="journey reveal"><small>PHASE / 03</small><h3>Explore what's next</h3><p>Expanding into data and AI while improving development skills through continued practice.</p></article></div>
 </div></section>
-<section class="section wrap" id="contact"><div class="contact-box reveal"><div class="section-kicker">05 — Start a conversation</div><h2>Have an idea?<br><span style="color:var(--cyan)">Let's build it.</span></h2><p>I'm open to connecting, learning, and exploring opportunities in web development and technology.</p><a class="email-link" href="mailto:usmanahmedpersonall@gmail.com">usmanahmedpersonall@gmail.com ↗</a>
+<section class="section wrap" id="contact"><div class="contact-box reveal"><div class="section-kicker">05 — Start a conversation</div><h2>Have an idea?<br><span style="color:var(--cyan)">Let's build it.</span></h2><p>I'm open to connecting, learning, and exploring opportunities in web development and technology.</p><a class="email-link" href="mailto:usmanahmedpersonall@gmail.com">usmanahmedpersonall@gmail.com ↗</a><br><a class="btn btn-primary" style="background:#20c76a;border-color:#20c76a;margin:8px 0 10px" href="https://wa.me/923292307540?text=Assalam-o-Alaikum%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
 <form class="contact-form" id="contact-form" action="https://formsubmit.co/usmanahmedpersonall@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New portfolio message — Usman Ahmad">
 <input type="hidden" name="_template" value="table">
@@ -108,7 +200,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#6e788b;font: .68re
 <p class="form-note" id="form-status" role="status" aria-live="polite">Your message will be sent securely to my email.</p>
 </form></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>© 2026 USMAN AHMAD — DIGITAL PORTFOLIO</span><span>DESIGNED TO KEEP EVOLVING <span style="color:var(--cyan)">✳</span></span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/923292307540?text=Assalam-o-Alaikum%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-2-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7s-.9-2.1-1.3-2.9c-.3-.7-.7-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 .9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/></svg></a><footer><div class="wrap footer-row"><span>© 2026 USMAN AHMAD — DIGITAL PORTFOLIO</span><span>DESIGNED TO KEEP EVOLVING <span style="color:var(--cyan)">✳</span></span></div></footer>
 <script>
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});

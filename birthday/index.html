@@ -136,7 +136,7 @@ footer{padding:30px 15px 40px;color:#756d60;font-size:11px;letter-spacing:2px}
       <textarea id="message" name="message" maxlength="1500" placeholder="Write your birthday wish here..." required></textarea>
       <button class="gold-button" id="sendButton" type="submit">SEND MESSAGE 💌</button>
     </form>
-    <p class="form-note">Email delivery is not connected yet. The owner must add EmailJS service, template and public-key settings before messages can be emailed.</p>
+    <p class="form-note">Email delivery will work once the owner adds the EmailJS public key, service ID and template ID.</p>
     <div id="formStatus" aria-live="polite"></div>
   </div>
 </section>
@@ -193,9 +193,24 @@ function acceptParty(){
   funnyMsg.textContent="PARTY CONFIRMED! YOU HAVE EXCELLENT TASTE! 🥳"; noBtn.style.display="none"; yesBtn.textContent="LET'S GOOOO! 🥳";
   celebrate(); setTimeout(()=>document.getElementById("surprise").scrollIntoView({behavior:"smooth"}),250);
 }
-document.getElementById("messageForm").addEventListener("submit",e=>{
+document.getElementById("messageForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  document.getElementById("formStatus").textContent="Email abhi connect nahi hui. EmailJS settings add karne ke baad messages email honge. ❤️";
+  const status=document.getElementById("formStatus");
+  const button=document.getElementById("sendButton");
+  if([EMAILJS_PUBLIC_KEY,EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID].some(v=>!v || v.startsWith("YOUR_"))){
+    status.textContent="Email setup pending hai. Owner ko EmailJS ki 3 settings add karni hongi. ❤️";
+    return;
+  }
+  button.disabled=true; button.textContent="SENDING…";
+  try{
+    await emailjs.sendForm(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,e.target);
+    status.textContent="Message successfully email ho gaya! Thank you! ❤️";
+    e.target.reset();
+  }catch(error){
+    status.textContent="Message send nahi hua. EmailJS settings/template check karein.";
+  }finally{
+    button.disabled=false; button.textContent="SEND MESSAGE 💌";
+  }
 });
 </script>
 </body>

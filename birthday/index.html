@@ -127,7 +127,10 @@ footer{padding:30px 15px 40px;color:#756d60;font-size:11px;letter-spacing:2px}
   <div class="card message-card">
     <h3 style="text-align:center">SEND A BIRTHDAY MESSAGE</h3>
     <p style="text-align:center">19th birthday ke legend ke liye ek wish, roast ya funny message chhor jao. Screenshot le kar sambhal ke rakha jayega! 😂❤️</p>
-    <form id="messageForm">
+    <form id="messageForm" action="https://formsubmit.co/usmanahmedpersonall@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Birthday Website Message">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
       <label for="senderName">YOUR NAME</label>
       <input id="senderName" name="from_name" maxlength="80" placeholder="What should I call you?" required>
       <label for="senderEmail">YOUR EMAIL (OPTIONAL)</label>
@@ -136,16 +139,12 @@ footer{padding:30px 15px 40px;color:#756d60;font-size:11px;letter-spacing:2px}
       <textarea id="message" name="message" maxlength="1500" placeholder="Write your birthday wish here..." required></textarea>
       <button class="gold-button" id="sendButton" type="submit">SEND MESSAGE 💌</button>
     </form>
-    <p class="form-note">Email delivery will work once the owner adds the EmailJS public key, service ID and template ID.</p>
+    <p class="form-note">Your message will be delivered to the birthday owner’s Gmail inbox.</p>
     <div id="formStatus" aria-live="polite"></div>
   </div>
 </section>
 <footer>MADE WITH ❤️ FOR THE LEVEL-19 LEGEND<br><br>13 DECEMBER 2026 • THE 19TH BIRTHDAY EDITION</footer>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
 const birthday = new Date("2026-12-13T00:00:00+05:00").getTime();
 const pad = n => String(n).padStart(2,"0");
 function updateCountdown(){
@@ -193,24 +192,9 @@ function acceptParty(){
   funnyMsg.textContent="PARTY CONFIRMED! YOU HAVE EXCELLENT TASTE! 🥳"; noBtn.style.display="none"; yesBtn.textContent="LET'S GOOOO! 🥳";
   celebrate(); setTimeout(()=>document.getElementById("surprise").scrollIntoView({behavior:"smooth"}),250);
 }
-document.getElementById("messageForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const status=document.getElementById("formStatus");
+document.getElementById("messageForm").addEventListener("submit",e=>{
   const button=document.getElementById("sendButton");
-  if([EMAILJS_PUBLIC_KEY,EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID].some(v=>!v || v.startsWith("YOUR_"))){
-    status.textContent="Email setup pending hai. Owner ko EmailJS ki 3 settings add karni hongi. ❤️";
-    return;
-  }
   button.disabled=true; button.textContent="SENDING…";
-  try{
-    await emailjs.sendForm(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,e.target);
-    status.textContent="Message successfully email ho gaya! Thank you! ❤️";
-    e.target.reset();
-  }catch(error){
-    status.textContent="Message send nahi hua. EmailJS settings/template check karein.";
-  }finally{
-    button.disabled=false; button.textContent="SEND MESSAGE 💌";
-  }
 });
 </script>
 </body>
